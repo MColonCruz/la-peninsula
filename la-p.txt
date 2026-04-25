@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revista La Península</title>
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --negro: #111111;
+    --amarillo: #FEBA03;
+    --blanco: #FFFFFF;
+    --gris-claro: #F5F4F0;
+    --gris-medio: #E0DED8;
+
+    --zona: #69C6EB;
+    --parada: #982B3C;
+    --profundidad: #FEBA03;
+    --emprende: #19673E;
+    --opinion: #59398A;
+    --cultura: #EF4323;
+  }
+
+  body {
+    font-family: 'PT Serif', Georgia, serif;
+    background: var(--blanco);
+    color: var(--negro);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--blanco);
+    border-bottom: 2px solid var(--negro);
+    padding: 0 2rem;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0 0;
+  }
+
+  .hashtag {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: #666;
+  }
+
+  .logo-block {
+    text-align: center;
+    flex: 1;
+  }
+
+  .logo-revista {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    font-weight: 300;
+    color: var(--negro);
+    display: block;
+  }
+
+  .logo-nombre {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--negro);
+    line-height: 1;
+    display: block;
+    text-transform: uppercase;
+  }
+
+  .logo-mapa {
+    display: inline-block;
+    width: 28px;
+    height: 16px;
+    margin-bottom: 3px;
+    vertical-align: middle;
+  }
+
+  .edicion-info {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid var(--negro);
+    margin-top: 0.5rem;
+    overflow-x: auto;
+  }
+
+  nav a {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--blanco);
+    padding: 6px 14px;
+    white-space: nowrap;
+    transition: opacity 0.15s;
+  }
+  nav a:hover { opacity: 0.85; }
+
+  .nav-lente     { background: var(--negro); color: var(--amarillo); }
+  .nav-zona      { background: var(--zona); color: #1a3a4a; }
+  .nav-parada    { background: var(--parada); }
+  .nav-profund   { background: var(--profundidad); color: #4a3200; }
+  .nav-emprende  { background: var(--emprende); }
+  .nav-opinion   { background: var(--opinion); }
+  .nav-cultura   { background: var(--cultura); }
+
+  /* ── CARRUSEL HERO ── */
+  .carrusel {
+    position: relative;
+    border-bottom: 2px solid var(--negro);
+    overflow: hidden;
+    height: 520px;
+    background: #111;
+  }
+
+  .carrusel-slides {
+    display: flex;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.77,0,0.18,1);
+    will-change: transform;
+  }
+
+  .carrusel-slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .slide-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.45) 45%, rgba(0,0,0,0.1) 100%);
+  }
+
+  .slide-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem 3rem;
+    color: var(--blanco);
+    max-width: 720px;
+  }
+
+  .slide-seccion {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    display: inline-block;
+    margin-bottom: 0.9rem;
+    color: var(--negro);
+  }
+
+  .slide-titulo {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: clamp(24px, 4vw, 46px);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 0.65rem;
+    letter-spacing: -0.02em;
+  }
+
+  .slide-bajada {
+    font-family: 'PT Serif', Georgia, serif;
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.88;
+    max-width: 520px;
+    margin-bottom: 0.9rem;
+  }
+
+  .slide-bylines {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .slide-byline {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    opacity: 0.7;
+    letter-spacing: 0.06em;
+  }
+
+  /* Controles */
+  .carrusel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    backdrop-filter: blur(4px);
+    line-height: 1;
+    padding: 0;
+  }
+  .carrusel-btn:hover { background: rgba(255,255,255,0.25); }
+  .carrusel-btn.prev { left: 1.25rem; }
+  .carrusel-btn.next { right: 1.25rem; }
+
+  /* Dots */
+  .carrusel-dots {
+    position: absolute;
+    bottom: 1.1rem;
+    right: 2rem;
+    z-index: 10;
+    display: flex;
+    gap: 6px;
+  }
+
+  .carrusel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .carrusel-dot.active {
+    background: var(--amarillo);
+    transform: scale(1.3);
+  }
+
+  /* Número de slide */
+  .slide-counter {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    z-index: 10;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ── MAIN GRID ── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 0 1rem;
+    border-bottom: 1px solid var(--negro);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-color-bar {
+    width: 8px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* ── ARTICLE CARDS ── */
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .article-card {
+    border-top: 3px solid var(--negro);
+    padding-top: 0.75rem;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .article-card:hover { opacity: 0.8; }
+
+  .card-img {
+    width: 100%;
+    height: 160px;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    color: #666;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .card-seccion {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+
+  .card-titulo {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .card-bajada {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.55;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-byline {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    color: #777;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── FEATURED 2-COL ── */
+  .featured-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    border-top: 1px solid var(--gris-medio);
+    padding-top: 1.5rem;
+  }
+
+  .featured-article {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--gris-medio);
+    cursor: pointer;
+  }
+  .featured-article:last-child { border-bottom: none; }
+  .featured-article:hover { opacity: 0.8; }
+
+  .feat-img {
+    width: 120px;
+    height: 90px;
+    flex-shrink: 0;
+  }
+
+  .feat-seccion {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .feat-titulo {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.25;
+    margin-bottom: 0.3rem;
+  }
+
+  .feat-byline {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    color: #777;
+  }
+
+  /* ── GALERÍA ── */
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .galeria-item {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9px;
+    color: #666;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .galeria-item .galeria-credit {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    font-size: 9px;
+    padding: 4px 6px;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--negro);
+    color: var(--blanco);
+    padding: 2.5rem 2rem;
+    margin-top: 2rem;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .footer-logo {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--amarillo);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-desc {
+    font-size: 12px;
+    color: #aaa;
+    line-height: 1.6;
+  }
+
+  .footer-col h4 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amarillo);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+  }
+
+  .footer-col ul li {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    color: #ccc;
+    padding: 3px 0;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 1.5rem auto 0;
+    padding-top: 1rem;
+    border-top: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom p {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    color: #666;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-hashtag {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    color: var(--amarillo);
+    letter-spacing: 0.1em;
+  }
+
+  .redes {
+    display: flex;
+    gap: 10px;
+    margin-top: 1rem;
+  }
+
+  .red-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border: 1px solid #333;
+    border-radius: 2px;
+    text-decoration: none;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: border-color 0.15s, background 0.15s;
+    color: #ccc;
+  }
+  .red-btn:hover { border-color: var(--amarillo); color: var(--amarillo); }
+  .red-btn svg { flex-shrink: 0; }
+
+  /* ── UTILS ── */
+  .divider { border: none; border-top: 1px solid var(--gris-medio); margin: 0; }
+
+  /* ── A PROFUNDIDAD featured ── */
+  .profundidad-featured {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 0;
+    border: 1.5px solid var(--negro);
+    margin-bottom: 2.5rem;
+  }
+
+  .profund-main {
+    border-right: 1.5px solid var(--negro);
+    position: relative;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .profund-main-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #c8b500, #7a6e00);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10px;
+    color: rgba(0,0,0,0.3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .profund-main-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, transparent 55%);
+  }
+
+  .profund-main-content {
+    position: relative;
+    z-index: 2;
+    padding: 1.25rem 1.5rem;
+    color: var(--blanco);
+  }
+
+  .profund-main-content .card-seccion {
+    color: var(--amarillo);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .profund-main-content h2 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: clamp(16px, 2.2vw, 26px);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .profund-main-content p {
+    font-size: 12px;
+    opacity: 0.85;
+    line-height: 1.55;
+    margin-bottom: 0.5rem;
+  }
+
+  .profund-sidebar {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .profund-item {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--gris-medio);
+    cursor: pointer;
+    transition: background 0.15s;
+    flex: 1;
+  }
+  .profund-item:last-child { border-bottom: none; }
+  .profund-item:hover { background: var(--gris-claro); }
+
+  .profund-item .card-seccion { margin-bottom: 0.3rem; display: block; }
+
+  .profund-item h3 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.25;
+    margin-bottom: 0.3rem;
+  }
+
+  .profund-item .card-byline { margin-top: 0.3rem; }
+
+  /* ── SUSCRIPCIÓN ── */
+  .suscripcion {
+    background: var(--negro);
+    color: var(--blanco);
+    padding: 2.5rem 2rem;
+    margin: 0 0 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .suscripcion-texto { flex: 1; }
+
+  .suscripcion-label {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amarillo);
+    margin-bottom: 0.5rem;
+  }
+
+  .suscripcion-titulo {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .suscripcion-desc {
+    font-family: 'PT Serif', Georgia, serif;
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.6;
+    max-width: 340px;
+  }
+
+  .suscripcion-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-width: 280px;
+  }
+
+  .suscripcion-form input {
+    background: #222;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 10px 14px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    outline: none;
+    border-radius: 0;
+    transition: border-color 0.2s;
+  }
+  .suscripcion-form input::placeholder { color: #666; }
+  .suscripcion-form input:focus { border-color: var(--amarillo); }
+
+  .suscripcion-form button {
+    background: var(--amarillo);
+    color: var(--negro);
+    border: none;
+    padding: 11px 14px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .suscripcion-form button:hover { opacity: 0.88; }
+
+  .suscripcion-nota {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 9px;
+    color: #555;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 640px) {
+    .suscripcion { flex-direction: column; gap: 1.5rem; }
+    .profundidad-featured { grid-template-columns: 1fr; }
+    .profund-main { min-height: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <span class="hashtag">#lapenínsula</span>
+    <div class="logo-block">
+      <span class="logo-revista">REVISTA</span>
+      <span class="logo-nombre">
+        <!-- Silueta SVG de Santurce -->
+        <svg class="logo-mapa" viewBox="0 0 120 48" fill="#FEBA03" xmlns="http://www.w3.org/2000/svg" aria-label="Santurce">
+          <path d="M2,28 L6,22 L10,24 L13,19 L17,21 L20,16 L24,18 L22,14 L27,12 L30,15 L33,11 L37,13 L40,9 L43,12 L46,8 L50,11 L53,7 L57,10 L60,6 L64,9 L67,5 L71,8 L74,11 L77,8 L80,12 L83,9 L86,13 L89,10 L92,14 L95,11 L98,15 L101,12 L104,16 L107,13 L110,17 L113,14 L116,18 L118,22 L116,26 L113,24 L110,28 L107,25 L104,29 L101,26 L98,30 L95,27 L92,31 L89,28 L86,32 L83,29 L80,33 L77,30 L74,34 L71,31 L68,35 L65,32 L62,36 L59,33 L56,37 L53,34 L50,38 L47,35 L44,38 L41,35 L38,38 L35,35 L32,38 L29,34 L26,37 L23,33 L20,36 L17,32 L14,35 L11,31 L8,34 L5,30 Z"/>
+        </svg>
+        LA PENÍNSULA
+      </span>
+    </div>
+    <div class="edicion-info">
+      <span>N° 08</span><br>
+      <span>MARZO 2026</span>
+    </div>
+  </div>
+
+  <nav aria-label="Secciones">
+    <a href="#profundidad" class="nav-profund">A Profundidad</a>
+    <a href="#cultura" class="nav-cultura">Cultura</a>
+    <a href="#lente" class="nav-lente">Frente al Lente</a>
+    <a href="#emprende" class="nav-emprende">Santurce Emprende</a>
+    <a href="#parada" class="nav-parada">Parada 26½</a>
+    <a href="#opinion" class="nav-opinion">Opinión</a>
+  </nav>
+</header>
+
+<!-- CARRUSEL HERO -->
+<section class="carrusel" aria-label="Artículos destacados">
+  <div class="carrusel-slides" id="slides">
+
+    <!-- Slide 1 -->
+    <div class="carrusel-slide">
+      <div class="slide-bg" style="background: linear-gradient(135deg,#c8b99a,#7a6a52); color:#9a8a72;">[ Imagen portada — subir foto ]</div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-seccion" style="background:var(--amarillo);">Portada · N° 08</span>
+        <h1 class="slide-titulo">Cuidan, donan, sostienen… <span style="color:var(--amarillo)">trabajan</span></h1>
+        <p class="slide-bajada">El trabajo voluntario, doméstico y de cuidados no aparece en ningún registro económico. Tampoco aparece quién lo hace: casi siempre, una mujer.</p>
+        <div class="slide-bylines">
+          <span class="slide-byline">Por Ana Luisa Ferrer</span>
+          <span class="slide-byline">Foto: Marcos Delgado</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carrusel-slide">
+      <div class="slide-bg" style="background: linear-gradient(135deg,#1a3a4a,#0d2030); color:#2a5a6a;">[ Imagen portada — subir foto ]</div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-seccion" style="background:var(--zona); color:#0d3040;">Zona Cangrejera</span>
+        <h2 class="slide-titulo">No hay Santurce sin inmigrantes</h2>
+        <p class="slide-bajada">La comunidad cangrejera ante las políticas antiinmigración: resistencia y arraigo en cada parada del barrio.</p>
+        <div class="slide-bylines">
+          <span class="slide-byline">Por Valeria Román Ortiz</span>
+          <span class="slide-byline">Foto: Luis Rivera</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carrusel-slide">
+      <div class="slide-bg" style="background: linear-gradient(135deg,#3a1a2a,#1a0810); color:#5a2a3a;">[ Imagen portada — subir foto ]</div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-seccion" style="background:var(--cultura);">Cultura</span>
+        <h2 class="slide-titulo">El orgullo no es pasado, es resistencia presente</h2>
+        <p class="slide-bajada">En la edición 35 de la marcha y en medio de un clima político adverso, una generación cuir afirma su identidad con presencia y gozadera.</p>
+        <div class="slide-bylines">
+          <span class="slide-byline">Por Gabriela Meléndez Reyes</span>
+          <span class="slide-byline">Foto: Javier Cruz</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="carrusel-slide">
+      <div class="slide-bg" style="background: linear-gradient(135deg,#0f3d24,#071e10); color:#1a5c30;">[ Imagen portada — subir foto ]</div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <span class="slide-seccion" style="background:var(--emprende);">Santurce Emprende</span>
+        <h2 class="slide-titulo">Ocho negocios de mujeres emprendedoras en el barrio</h2>
+        <p class="slide-bajada">Desde comedores hasta talleres creativos, mujeres santurceñas construyen economía local con sus propias manos.</p>
+        <div class="slide-bylines">
+          <span class="slide-byline">Por Carmen Rodríguez</span>
+          <span class="slide-byline">Foto: Andrea Colón</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controles -->
+  <button class="carrusel-btn prev" aria-label="Anterior" onclick="mover(-1)">&#8592;</button>
+  <button class="carrusel-btn next" aria-label="Siguiente" onclick="mover(1)">&#8594;</button>
+
+  <!-- Dots -->
+  <div class="carrusel-dots" id="dots">
+    <button class="carrusel-dot active" onclick="irA(0)" aria-label="Slide 1"></button>
+    <button class="carrusel-dot" onclick="irA(1)" aria-label="Slide 2"></button>
+    <button class="carrusel-dot" onclick="irA(2)" aria-label="Slide 3"></button>
+    <button class="carrusel-dot" onclick="irA(3)" aria-label="Slide 4"></button>
+  </div>
+
+  <span class="slide-counter" id="counter">1 / 4</span>
+</section>
+
+<script>
+  let cur = 0;
+  const total = 4;
+  const track = document.getElementById('slides');
+  const dots = document.querySelectorAll('.carrusel-dot');
+  const counter = document.getElementById('counter');
+  let timer = setInterval(() => mover(1), 5500);
+
+  function render() {
+    track.style.transform = `translateX(-${cur * 100}%)`;
+    dots.forEach((d,i) => d.classList.toggle('active', i === cur));
+    counter.textContent = `${cur + 1} / ${total}`;
+  }
+
+  function mover(dir) {
+    cur = (cur + dir + total) % total;
+    render();
+    clearInterval(timer);
+    timer = setInterval(() => mover(1), 5500);
+  }
+
+  function irA(i) {
+    cur = i;
+    render();
+    clearInterval(timer);
+    timer = setInterval(() => mover(1), 5500);
+  }
+</script>
+
+<!-- MAIN -->
+<main>
+
+  <!-- A PROFUNDIDAD -->
+  <section id="profundidad">
+    <div class="section-header">
+      <div class="section-color-bar" style="background:var(--profundidad);"></div>
+      <span class="section-title" style="color:#7a5800;">A Profundidad</span>
+    </div>
+    <div class="profundidad-featured">
+      <div class="profund-main">
+        <div class="profund-main-bg">[ Imagen destacada — subir foto ]</div>
+        <div class="profund-main-overlay"></div>
+        <div class="profund-main-content">
+          <span class="card-seccion" style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">A Profundidad</span>
+          <h2>"El estado está proporcionando el abandono en Puerto Rico y en Santurce"</h2>
+          <p>Los estorbos públicos residenciales predominan en Santurce, un problema en crecimiento para el cual expertos urgen nuevos acercamientos.</p>
+          <p class="card-byline" style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:10px;opacity:0.65;letter-spacing:0.04em;">Por Gabriela Meléndez Reyes · Foto: Suministrada</p>
+        </div>
+      </div>
+      <div class="profund-sidebar">
+        <div class="profund-item">
+          <span class="card-seccion" style="color:var(--profundidad);font-family:'Helvetica Neue',Arial,sans-serif;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">A Profundidad</span>
+          <h3>Redadas de ICE generan trauma a la niñez en comunidades de Santurce</h3>
+          <p class="card-byline" style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:10px;color:#777;letter-spacing:0.04em;">Por Valeria Román Ortiz · Foto: Valeria Román Ortiz</p>
+        </div>
+        <div class="profund-item">
+          <span class="card-seccion" style="color:var(--profundidad);font-family:'Helvetica Neue',Arial,sans-serif;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">A Profundidad</span>
+          <h3>Ante la pérdida en Roma, una misión se renueva en Sagrado</h3>
+          <p class="card-byline" style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:10px;color:#777;letter-spacing:0.04em;">Por Madeleine Ortiz Rivera · Foto: Suministrada</p>
+        </div>
+        <div class="profund-item">
+          <span class="card-seccion" style="color:var(--profundidad);font-family:'Helvetica Neue',Arial,sans-serif;font-size:9px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">A Profundidad</span>
+          <h3>El desplazamiento silencioso en los predios del Caño Martín Peña</h3>
+          <p class="card-byline" style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:10px;color:#777;letter-spacing:0.04em;">Por Carlos Negrón · Foto: Carlos Negrón</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUSCRIPCIÓN -->
+  <div class="suscripcion" id="suscripcion">
+    <div class="suscripcion-texto">
+      <p class="suscripcion-label">Mantente al día</p>
+      <h2 class="suscripcion-titulo">Santurce en tu buzón</h2>
+      <p class="suscripcion-desc">Recibe cada nueva edición de La Península directamente en tu correo. Periodismo comunitario hecho por estudiantes, para el barrio y más allá.</p>
+    </div>
+    <div class="suscripcion-form">
+      <input type="text" id="sub-nombre" placeholder="Tu nombre" autocomplete="name">
+      <input type="email" id="sub-email" placeholder="Tu correo electrónico" autocomplete="email">
+      <button onclick="suscribir()">Suscribirme ↗</button>
+      <span class="suscripcion-nota">Sin spam. Solo La Península, cuando sale.</span>
+    </div>
+  </div>
+
+  <script>
+    function suscribir() {
+      const nombre = document.getElementById('sub-nombre').value.trim();
+      const email = document.getElementById('sub-email').value.trim();
+      if (!nombre || !email || !email.includes('@')) {
+        alert('Por favor ingresa tu nombre y un correo válido.');
+        return;
+      }
+      const btn = document.querySelector('.suscripcion-form button');
+      btn.textContent = '¡Suscrito! Bienvenido/a al barrio.';
+      btn.style.background = '#19673e';
+      btn.style.color = '#fff';
+      btn.disabled = true;
+      document.getElementById('sub-nombre').disabled = true;
+      document.getElementById('sub-email').disabled = true;
+    }
+  </script>
+  <section id="cultura">
+    <div class="section-header">
+      <div class="section-color-bar" style="background:var(--cultura);"></div>
+      <span class="section-title" style="color:var(--cultura);">Cultura</span>
+    </div>
+    <div class="articles-grid">
+      <article class="article-card">
+        <div class="card-img" style="background:#f9e0da;">
+          <span style="color:#c0371a;">[ Foto de archivo ]</span>
+        </div>
+        <span class="card-seccion" style="color:var(--cultura);">Cultura</span>
+        <h2 class="card-titulo">El orgullo no es pasado, es resistencia presente</h2>
+        <p class="card-bajada">En la edición 35 de la marcha, una generación cuir afirma su identidad con presencia y gozadera.</p>
+        <p class="card-byline">Por Gabriela Meléndez · Foto: Javier Cruz</p>
+      </article>
+      <article class="article-card">
+        <div class="card-img" style="background:#fdf0d5;">
+          <span style="color:#8a6200;">[ Foto de archivo ]</span>
+        </div>
+        <span class="card-seccion" style="color:var(--cultura);">Cultura</span>
+        <h2 class="card-titulo">Artes performativas de resistencia cuir en Santurce</h2>
+        <p class="card-bajada">Colectivos locales llevan el arte al espacio público como acto político y festivo a la vez.</p>
+        <p class="card-byline">Por Mónica Torres · Foto: Luis Rivera</p>
+      </article>
+      <article class="article-card">
+        <div class="card-img" style="background:#fde8e0;">
+          <span style="color:#b33020;">[ Foto de archivo ]</span>
+        </div>
+        <span class="card-seccion" style="color:var(--cultura);">Cultura</span>
+        <h2 class="card-titulo">Murales que narran la historia del barrio cangrejero</h2>
+        <p class="card-bajada">Artistas santurceños transforman paredes en archivos vivos de memoria comunitaria.</p>
+        <p class="card-byline">Por Dariel Reyes · Foto: Dariel Reyes</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- OPINIÓN -->
+  <section id="opinion">
+    <div class="section-header">
+      <div class="section-color-bar" style="background:var(--opinion);"></div>
+      <span class="section-title" style="color:var(--opinion);">Opinión</span>
+    </div>
+    <div class="featured-2col">
+      <div>
+        <article class="featured-article">
+          <div class="feat-img" style="background:#ede8f5; display:flex; align-items:center; justify-content:center;">
+            <span style="font-family:sans-serif;font-size:9px;color:#59398a;">[ Foto ]</span>
+          </div>
+          <div>
+            <span class="feat-seccion" style="color:var(--opinion);">Opinión</span>
+            <h3 class="feat-titulo">Orgullo y economía desde el artivismo y el turismo LGBTQ+</h3>
+            <p class="feat-byline">Por María Elisa Santos · p. 38</p>
+          </div>
+        </article>
+        <article class="featured-article">
+          <div class="feat-img" style="background:#ede8f5; display:flex; align-items:center; justify-content:center;">
+            <span style="font-family:sans-serif;font-size:9px;color:#59398a;">[ Foto ]</span>
+          </div>
+          <div>
+            <span class="feat-seccion" style="color:var(--opinion);">Opinión</span>
+            <h3 class="feat-titulo">El estado está proporcionando el abandono en Puerto Rico y en Santurce</h3>
+            <p class="feat-byline">Por Gabriela Meléndez Reyes</p>
+          </div>
+        </article>
+      </div>
+      <div>
+        <article class="featured-article">
+          <div class="feat-img" style="background:#ede8f5; display:flex; align-items:center; justify-content:center;">
+            <span style="font-family:sans-serif;font-size:9px;color:#59398a;">[ Foto ]</span>
+          </div>
+          <div>
+            <span class="feat-seccion" style="color:var(--opinion);">Opinión</span>
+            <h3 class="feat-titulo">Sin comunidad no hay barrio: reflexiones sobre el desplazamiento</h3>
+            <p class="feat-byline">Por Camila Ortega</p>
+          </div>
+        </article>
+        <article class="featured-article">
+          <div class="feat-img" style="background:#ede8f5; display:flex; align-items:center; justify-content:center;">
+            <span style="font-family:sans-serif;font-size:9px;color:#59398a;">[ Foto ]</span>
+          </div>
+          <div>
+            <span class="feat-seccion" style="color:var(--opinion);">Opinión</span>
+            <h3 class="feat-titulo">Periodismo comunitario como acto de resistencia</h3>
+            <p class="feat-byline">Por Roberto Nazario</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONA CANGREJERA -->
+  <section id="zona">
+    <div class="section-header">
+      <div class="section-color-bar" style="background:var(--zona);"></div>
+      <span class="section-title" style="color:#1a7a9a;">Zona Cangrejera</span>
+    </div>
+    <div class="articles-grid">
+      <article class="article-card">
+        <div class="card-img" style="background:#dff3fb;">
+          <span style="font-family:sans-serif;font-size:9px;color:#1a7a9a;">[ Foto ]</span>
+        </div>
+        <span class="card-seccion" style="color:#1a7a9a;">Zona Cangrejera</span>
+        <h2 class="card-titulo">Alfredo "Salsero" Cruz confiesa que el ring lo salvó</h2>
+        <p class="card-bajada">Un exboxeador de La Perla reconstruye su vida a través del deporte y la disciplina.</p>
+        <p class="card-byline">Por Brenda Figueroa Gómez · p. 34</p>
+      </article>
+      <article class="article-card">
+        <div class="card-img" style="background:#dff3fb;">
+          <span style="font-family:sans-serif;font-size:9px;color:#1a7a9a;">[ Foto ]</span>
+        </div>
+        <span class="card-seccion" style="color:#1a7a9a;">Zona Cangrejera</span>
+        <h2 class="card-titulo">No hay Santurce sin inmigrantes</h2>
+        <p class="card-bajada">La comunidad cangrejera ante las políticas antiinmigración: resistencia y arraigo en cada parada.</p>
+        <p class="card-byline">Por Valeria Román Ortiz</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FRENTE AL LENTE -->
+  <section id="profundidad">
+    <div class="section-header">
+      <div class="section-color-bar" style="background:var(--profundidad);"></div>
+      <span class="section-title" style="color:#7a5800;">Frente al Lente</span>
+    </div>
+    <div class="galeria-grid" role="list" aria-label="Galería de fotografía">
+      <div class="galeria-item" style="background:#f0e8d0;" role="listitem">
+        <span>[ Fotografía 1 ]</span>
+        <span class="galeria-credit">Foto: Andrea Colón</span>
+      </div>
+      <div class="galeria-item" style="background:#e8e0c8;" role="listitem">
+        <span>[ Fotografía 2 ]</span>
+        <span class="galeria-credit">Foto: Luis Rivera</span>
+      </div>
+      <div class="galeria-item" style="background:#d8d0b8;" role="listitem">
+        <span>[ Fotografía 3 ]</span>
+        <span class="galeria-credit">Foto: Javier Cruz</span>
+      </div>
+      <div class="galeria-item" style="background:#e0d8c0;" role="listitem">
+        <span>[ Fotografía 4 ]</span>
+        <span class="galeria-credit">Foto: Dariel Reyes</span>
+      </div>
+      <div class="galeria-item" style="background:#c8c0a8;" role="listitem">
+        <span>[ Fotografía 5 ]</span>
+        <span class="galeria-credit">Foto: María Soto</span>
+      </div>
+      <div class="galeria-item" style="background:#d0c8b0;" role="listitem">
+        <span>[ Fotografía 6 ]</span>
+        <span class="galeria-credit">Foto: Camilo Ruiz</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p class="footer-logo">La Península</p>
+      <p class="footer-desc">Periodismo comunitario hecho por estudiantes universitarios sobre Santurce y su gente. Un medio diverso, integrador y santurcino.</p>
+      <p style="margin-top:0.75rem;" class="footer-hashtag">#lapenínsula</p>
+      <div class="redes">
+        <a href="https://instagram.com/lapeninsula" target="_blank" class="red-btn" aria-label="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          Instagram
+        </a>
+        <a href="https://wa.me/17875550000" target="_blank" class="red-btn" aria-label="WhatsApp">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Secciones</h4>
+      <ul>
+        <li>Zona Cangrejera</li>
+        <li>Parada 26½</li>
+        <li>A Profundidad</li>
+        <li>Santurce Emprende</li>
+        <li>Opinión</li>
+        <li>Cultura</li>
+        <li>Frente al Lente</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>La Revista</h4>
+      <ul>
+        <li>Sobre nosotros</li>
+        <li>Equipo editorial</li>
+        <li>Ediciones anteriores</li>
+        <li>Contacto</li>
+      </ul>
+      <h4 style="margin-top:1.25rem;">Producida por</h4>
+      <ul>
+        <li>EntreMedios</li>
+        <li>Escuela de Comunicación Ferré Rangel — Sagrado</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Revista La Península · Todos los derechos reservados</p>
+    <p>Santurce, Puerto Rico</p>
+  </div>
+</footer>
+
+</body>
+</html>
